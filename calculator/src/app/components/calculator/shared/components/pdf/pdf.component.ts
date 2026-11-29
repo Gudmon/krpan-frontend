@@ -110,6 +110,7 @@ export class PdfComponent implements OnInit{
       }
       object.Crane = crane;
       object.SlewingDrive = this.krpanService.selectedSlewingDrive();
+      object.Grapple = this.krpanService.selectedGrapple();
     
     }
 
@@ -197,7 +198,8 @@ interface PdfTrailerModel {
 
 interface PdfCraneModel {
   Crane?: ConfigurationItem | undefined,
-  SlewingDrive?: ConfigurationItem | undefined
+  SlewingDrive?: ConfigurationItem | undefined,
+  Grapple?: ConfigurationItem | undefined
 }
 
 export interface PdfModel extends PdfTrailerModel, PdfCraneModel{

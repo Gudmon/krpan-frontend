@@ -49,10 +49,16 @@
                     </div>
                     <p-listbox optionDisabled="disabledOption" (onChange)="handleRotatorChange($event)" formControlName="selectedRotator" [options]="rotators" optionLabel="namePrice"></p-listbox>                   
                 </div>
+                <div *ngIf="craneSelected && grapples.length > 0" class="justify-content-center my-4 py-4">
+                    <div class="flex gap-2">
+                        <span>Kanál</span>
+                    </div>
+                    <p-listbox optionDisabled="disabledOption" (onChange)="handleGrappleChange($event)" formControlName="selectedGrapple" [options]="grapples" optionLabel="namePrice"></p-listbox>
+                </div>
                 <hr *ngIf="crane && !fromTrailer" class="mb-2 mt-4 h-0.5 border-t-0 bg-black opacity-100 dark:opacity-50" />
             </div>
         </div>
-        
+         
         <app-krpan-trailer-cards *ngIf="crane && crane.trailers && (krpanService.craneSelected$ | async) && !fromTrailer" [trailers]="crane.trailers" (buttonClickEmitter)="selectTrailer($event)"></app-krpan-trailer-cards>
     </ng-container>
 </form>

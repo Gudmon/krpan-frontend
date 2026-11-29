@@ -92,6 +92,7 @@ export class KrpanCraneComponent implements OnInit, OnDestroy {
     originalControlLevelProtectionPrice = 0;
     originalTractorHydraulicsPrice = 0;
     originalRotatorPrice = 0;
+    originalGrapplePrice = 0;
      
     originalCrane: ConfigurationItem | undefined = undefined;
     originalSlewingDrive: ConfigurationItem | undefined = undefined;
@@ -216,6 +217,9 @@ export class KrpanCraneComponent implements OnInit, OnDestroy {
           this.originalSlewingDrive = undefined;
           this.originalSlewingDrivePrice = 0;
           this.slewingDrive = undefined;
+          this.originalGrapple = undefined;
+          this.originalGrapplePrice = 0;
+          this.krpanService.selectedGrapple.set(undefined);
           this.craneFormGroup.reset();
         }
 
@@ -226,10 +230,11 @@ export class KrpanCraneComponent implements OnInit, OnDestroy {
         const controlLevelProtection$ = this.krpanCraneConfigService.getControlLevelProtection(id);
         const tractorHydraulics$ = this.krpanCraneConfigService.getTractorHydraulics(id);
         const rotators$ = this.krpanCraneConfigService.getRotators(id);
+        const grapples$ = this.krpanCraneConfigService.getGrapples(id);
 
         forkJoin({ crane: crane$, slewingDrive: slewingDrive$, craneControls: craneControls$, controlLevelProtection: controlLevelProtection$, 
-          tractorHydraulics: tractorHydraulics$, rotators: rotators$ })
-            .subscribe(({ crane, slewingDrive, craneControls, controlLevelProtection, tractorHydraulics, rotators }) => {
+          tractorHydraulics: tractorHydraulics$, rotators: rotators$, grapples: grapples$ })
+            .subscribe(({ crane, slewingDrive, craneControls, controlLevelProtection, tractorHydraulics, rotators, grapples }) => {
             if (selectedCrane && this.krpanService._selectedCrane.value?.id !== selectedCrane.id) {
               return;
             }
@@ -261,6 +266,9 @@ export class KrpanCraneComponent implements OnInit, OnDestroy {
               this.rotators = rotators;
               this.krpanService.selectedRotator.set(rotators[0]);
             }
+
+            this.grapples = grapples;
+            this.krpanService.selectedGrapple.set(grapples[0]);
 
             this.initializeFormGroup();
             this.craneSelected = true;
@@ -343,6 +351,15 @@ export class KrpanCraneComponent implements OnInit, OnDestroy {
       );
   }
 
+  handleGrappleChange(event: ListboxChangeEvent) {
+    const grapple: ConfigurationItem | null | undefined = event.value;
+    const nextPrice = parsePrice(grapple?.price);
+    this.krpanService._cranePrice.update((total) => total - this.originalGrapplePrice + nextPrice);
+    this.originalGrapplePrice = nextPrice;
+    this.originalGrapple = grapple ?? undefined;
+    this.krpanService.selectedGrapple.set(grapple ?? undefined);
+  }
+
   private updateSingleSelectionPrice(
     previousItem: ConfigurationItem | undefined,
     item: ConfigurationItem | null | undefined,
@@ -372,6 +389,8 @@ export class KrpanCraneComponent implements OnInit, OnDestroy {
         this.originalTractorHydraulicsPrice = 0;
         this.originalRotator = undefined;
         this.originalRotatorPrice = 0;
+        this.originalGrapple = undefined;
+        this.originalGrapplePrice = 0;
       }
 
       toggleDialog(dialogType: string, show: boolean) {

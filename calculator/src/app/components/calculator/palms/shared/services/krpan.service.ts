@@ -201,5 +201,11 @@ export class KrpanService {
 
   deleteCrane(){
     this.selectedSlewingDrive.set(undefined);
+    this.selectedCraneControl.set(undefined);
+    this.selectedControlLevelProtection.set(undefined);
+    this.selectedTractorHydraulics.set(undefined);
+    this.selectedGrapple.set(undefined);
+    this.selectedRotator.set(undefined);
   }
+
 }

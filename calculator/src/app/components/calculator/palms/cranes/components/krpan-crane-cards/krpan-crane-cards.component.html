@@ -8,7 +8,7 @@
             </ng-template>
             <div class="flex gap-2">
                 <p class="pb-4 text-base font-extrabold lg:text-xl text-[--krpan-color]">{{crane.name}}</p>
-                <p-tag *ngIf="crane.id === 13" class="" [style]="{ 'background': 'var(--primary-color)'}" value="Újdonság"></p-tag>
+            
             </div>
             <p class="block text-xs lg:text-base">Maximális kinyúlás / nyitott kanállal: <span class="font-bold">{{crane.maxReach + ' / ' + crane.maxReachWithGrabOpen}}</span> m</p>
             <p class="block text-xs lg:text-base">Nettó Emelő nyomaték : <span class="font-bold">{{crane.netLiftingTorque}}</span> kNm</p>
