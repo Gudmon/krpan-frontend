@@ -89,6 +89,9 @@ export class KrpanCraneComponent implements OnInit, OnDestroy {
     shockAbsorbers: ConfigurationItem[] = [];
     platforms: ConfigurationItem[] = [];
     lights: ConfigurationItem[] = [];
+    hydraulicOils: ConfigurationItem[] = [];
+    cardanShafts: ConfigurationItem[] = [];
+    pumps: ConfigurationItem[] = [];
 
     originalSlewingDrivePrice = 0;
     originalCraneControlPrice = 0;
@@ -107,6 +110,9 @@ export class KrpanCraneComponent implements OnInit, OnDestroy {
     originalShockAbsorber: ConfigurationItem | undefined = undefined;
     originalPlatform: ConfigurationItem | undefined = undefined;
     originalLight: ConfigurationItem | undefined = undefined;
+    originalHydraulicOil: ConfigurationItem | undefined = undefined;
+    originalCardanShaft: ConfigurationItem | undefined = undefined;
+    originalPump: ConfigurationItem | undefined = undefined;
 
       // get selectedGrapples(): FormArray {
       //   return this.craneFormGroup.get('selectedGrapples') as FormArray;
@@ -136,6 +142,9 @@ export class KrpanCraneComponent implements OnInit, OnDestroy {
         selectedShockAbsorber: new FormControl<ConfigurationItem | null>(null),
         selectedPlatform: new FormControl<ConfigurationItem | null>(null),
         selectedLight: new FormControl<ConfigurationItem | null>(null),
+        selectedHydraulicOil: new FormControl<ConfigurationItem | null>(null),
+        selectedCardanShaft: new FormControl<ConfigurationItem | null>(null),
+        selectedPump: new FormControl<ConfigurationItem | null>(null),
       
     });
 
@@ -147,12 +156,20 @@ export class KrpanCraneComponent implements OnInit, OnDestroy {
             selectedControlLevelProtection: this.controlLevelProtection,
             selectedTractorHydraulics: this.tractorHydraulics,
             selectedRotator: this.rotators[0],
-            selectedGrapple: this.grapples[0],
-            selectedShockAbsorber: this.shockAbsorbers[0] ?? null,
+            selectedGrapple: this.defaultGrapple,
+            selectedShockAbsorber: null,
             selectedPlatform: this.platforms[0] ?? null,
-            selectedLight: this.lights[0] ?? null,
+            selectedLight: null,
+            selectedHydraulicOil: this.originalHydraulicOil ?? null,
+            selectedCardanShaft: this.originalCardanShaft ?? null,
+            selectedPump: this.originalPump ?? null,
         });
     }  
+
+    private get defaultGrapple(): ConfigurationItem | undefined {
+        return this.grapples.find((grapple) => parsePrice(grapple.price) === 0) ?? this.grapples[0];
+    }
+
     private destroy$ = new Subject<void>();
     constructor(readonly krpanService: KrpanService,
         readonly krpanCraneConfigService: KrpanCraneConfigService,
@@ -238,6 +255,12 @@ export class KrpanCraneComponent implements OnInit, OnDestroy {
           this.krpanService.selectedShockAbsorber.set(undefined);
           this.krpanService.selectedPlatform.set(undefined);
           this.krpanService.selectedLight.set(undefined);
+          this.originalHydraulicOil = undefined;
+          this.originalCardanShaft = undefined;
+          this.originalPump = undefined;
+          this.krpanService.selectedHydraulicOil.set(undefined);
+          this.krpanService.selectedCardanShaft.set(undefined);
+          this.krpanService.selectedPump.set(undefined);
           this.craneFormGroup.reset();
         }
 
@@ -252,10 +275,15 @@ export class KrpanCraneComponent implements OnInit, OnDestroy {
         const shockAbsorbers$ = this.krpanCraneConfigService.getShockAbsorbers(id);
         const platforms$ = this.krpanCraneConfigService.getPlatforms(id);
         const lights$ = this.krpanCraneConfigService.getLights(id);
+        const hydraulicOils$ = this.krpanCraneConfigService.getHydraulicOils(id);
+        const cardanShafts$ = this.krpanCraneConfigService.getCardanShafts(id);
+        const pumps$ = this.krpanCraneConfigService.getPumps(id);
 
         forkJoin({ crane: crane$, slewingDrive: slewingDrive$, craneControls: craneControls$, controlLevelProtection: controlLevelProtection$, 
-          tractorHydraulics: tractorHydraulics$, rotators: rotators$, grapples: grapples$, shockAbsorbers: shockAbsorbers$, platforms: platforms$, lights: lights$ })
-            .subscribe(({ crane, slewingDrive, craneControls, controlLevelProtection, tractorHydraulics, rotators, grapples, shockAbsorbers, platforms, lights }) => {
+          tractorHydraulics: tractorHydraulics$, rotators: rotators$, grapples: grapples$, shockAbsorbers: shockAbsorbers$, platforms: platforms$, lights: lights$,
+          hydraulicOils: hydraulicOils$, cardanShafts: cardanShafts$, pumps: pumps$ })
+            .subscribe(({ crane, slewingDrive, craneControls, controlLevelProtection, tractorHydraulics, rotators, grapples, shockAbsorbers, platforms, lights,
+              hydraulicOils, cardanShafts, pumps }) => {
             if (selectedCrane && this.krpanService._selectedCrane.value?.id !== selectedCrane.id) {
               return;
             }
@@ -289,16 +317,26 @@ export class KrpanCraneComponent implements OnInit, OnDestroy {
             }
 
             this.grapples = grapples;
-            this.krpanService.selectedGrapple.set(grapples[0]);
+            this.krpanService.selectedGrapple.set(this.defaultGrapple);
 
             this.shockAbsorbers = shockAbsorbers;
-            this.krpanService.selectedShockAbsorber.set(shockAbsorbers[0]);
 
             this.platforms = platforms;
             this.krpanService.selectedPlatform.set(platforms[0]);
 
             this.lights = lights;
-            this.krpanService.selectedLight.set(lights[0]);
+
+            this.hydraulicOils = hydraulicOils;
+            this.originalHydraulicOil = hydraulicOils.find((hydraulicOil) => parsePrice(hydraulicOil.price) === 0);
+            this.krpanService.selectedHydraulicOil.set(this.originalHydraulicOil);
+
+            this.cardanShafts = cardanShafts;
+            this.originalCardanShaft = cardanShafts.find((cardanShaft) => parsePrice(cardanShaft.price) === 0);
+            this.krpanService.selectedCardanShaft.set(this.originalCardanShaft);
+
+            this.pumps = pumps;
+            this.originalPump = pumps.find((pump) => parsePrice(pump.price) === 0);
+            this.krpanService.selectedPump.set(this.originalPump);
 
             this.initializeFormGroup();
             this.craneSelected = true;
@@ -419,6 +457,39 @@ export class KrpanCraneComponent implements OnInit, OnDestroy {
       (light) => {
         this.originalLight = light;
         this.krpanService.selectedLight.set(light);
+      }
+    );
+  }
+
+  handleHydraulicOilChange(event: ListboxChangeEvent) {
+    this.updateSingleSelectionPrice(
+      this.originalHydraulicOil,
+      event.value,
+      (hydraulicOil) => {
+        this.originalHydraulicOil = hydraulicOil;
+        this.krpanService.selectedHydraulicOil.set(hydraulicOil);
+      }
+    );
+  }
+
+  handleCardanShaftChange(event: ListboxChangeEvent) {
+    this.updateSingleSelectionPrice(
+      this.originalCardanShaft,
+      event.value,
+      (cardanShaft) => {
+        this.originalCardanShaft = cardanShaft;
+        this.krpanService.selectedCardanShaft.set(cardanShaft);
+      }
+    );
+  }
+
+  handlePumpChange(event: ListboxChangeEvent) {
+    this.updateSingleSelectionPrice(
+      this.originalPump,
+      event.value,
+      (pump) => {
+        this.originalPump = pump;
+        this.krpanService.selectedPump.set(pump);
       }
     );
   }

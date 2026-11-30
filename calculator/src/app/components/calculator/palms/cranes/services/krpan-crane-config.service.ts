@@ -118,4 +118,31 @@ export class KrpanCraneConfigService {
       }))
     );
   }
+
+  getHydraulicOils(id: number): Observable<ConfigurationItem[]> {
+    return this.httpClient.get<ConfigurationItem[]>(`${this.url}/KrpanCraneConfig/cranes/${id}/hydraulicoils`).pipe(
+      map((hydraulicOils) => hydraulicOils.map((hydraulicOil) => {
+        hydraulicOil.namePrice = formatConfigurationPrice(hydraulicOil);
+        return hydraulicOil;
+      }))
+    );
+  }
+
+  getCardanShafts(id: number): Observable<ConfigurationItem[]> {
+    return this.httpClient.get<ConfigurationItem[]>(`${this.url}/KrpanCraneConfig/cranes/${id}/cardanshafts`).pipe(
+      map((cardanShafts) => cardanShafts.map((cardanShaft) => {
+        cardanShaft.namePrice = formatConfigurationPrice(cardanShaft);
+        return cardanShaft;
+      }))
+    );
+  }
+
+  getPumps(id: number): Observable<ConfigurationItem[]> {
+    return this.httpClient.get<ConfigurationItem[]>(`${this.url}/KrpanCraneConfig/cranes/${id}/pumps`).pipe(
+      map((pumps) => pumps.map((pump) => {
+        pump.namePrice = formatConfigurationPrice(pump);
+        return pump;
+      }))
+    );
+  }
 }

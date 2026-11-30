@@ -84,7 +84,6 @@ export class PdfComponent implements OnInit{
       object.AdjustableDrive = this.krpanService.selectedAdjustableDrive();
       object.Clutch = this.krpanService.selectedClutch();
       object.DrawBar = this.krpanService.selectedDrawbar();
-      object.CardanShaft = this.krpanService.selectedCardanShaft();
       object.BBox = this.krpanService.selectedBBox();
       object.BaleTransportPlatform = this.krpanService.selectedBaleTransportPlatform();
       object.CargoSpaceExtension = this.krpanService.selectedCargoSpaceExtension();
@@ -114,6 +113,9 @@ export class PdfComponent implements OnInit{
       object.ShockAbsorber = this.krpanService.selectedShockAbsorber();
       object.Platform = this.krpanService.selectedPlatform();
       object.Light = this.krpanService.selectedLight();
+      object.CardanShaft = this.krpanService.selectedCardanShaft();
+      object.HydraulicOil = this.krpanService.selectedHydraulicOil();
+      object.Pump = this.krpanService.selectedPump();
     
     }
 
@@ -182,7 +184,6 @@ interface PdfTrailerModel {
   Stanchion?: ConfigurationItem | undefined,
   Clutch?: ConfigurationItem | undefined,
   DrawBar?: ConfigurationItem | undefined,
-  CardanShaft?: ConfigurationItem | undefined,
   BBox?: ConfigurationItem | undefined,
   BaleTransportPlatform?: ConfigurationItem | undefined,
   CargoSpaceExtension?: ConfigurationItem | undefined,
@@ -205,7 +206,10 @@ interface PdfCraneModel {
   Grapple?: ConfigurationItem | undefined,
   ShockAbsorber?: ConfigurationItem | undefined,
   Platform?: ConfigurationItem | undefined,
-  Light?: ConfigurationItem | undefined
+  Light?: ConfigurationItem | undefined,
+  CardanShaft?: ConfigurationItem | undefined,
+  HydraulicOil?: ConfigurationItem | undefined,
+  Pump?: ConfigurationItem | undefined
 }
 
 export interface PdfModel extends PdfTrailerModel, PdfCraneModel{

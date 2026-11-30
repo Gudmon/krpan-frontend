@@ -73,6 +73,24 @@
                     </div>
                     <p-listbox (onChange)="handleLightChange($event)" formControlName="selectedLight" [options]="lights" optionLabel="namePrice"></p-listbox>
                 </div>
+                <div *ngIf="craneSelected && hydraulicOils.length > 0" class="justify-content-center my-4 py-4">
+                    <div class="flex gap-2">
+                        <span>Hidraulikaolaj</span>
+                    </div>
+                    <p-listbox (onChange)="handleHydraulicOilChange($event)" formControlName="selectedHydraulicOil" [options]="hydraulicOils" optionLabel="namePrice"></p-listbox>
+                </div>
+                <div *ngIf="craneSelected && cardanShafts.length > 0" class="justify-content-center my-4 py-4">
+                    <div class="flex gap-2">
+                        <span>Kardántengely</span>
+                    </div>
+                    <p-listbox (onChange)="handleCardanShaftChange($event)" formControlName="selectedCardanShaft" [options]="cardanShafts" optionLabel="namePrice"></p-listbox>
+                </div>
+                <div *ngIf="craneSelected && pumps.length > 0" class="justify-content-center my-4 py-4">
+                    <div class="flex gap-2">
+                        <span>Szivattyú</span>
+                    </div>
+                    <p-listbox (onChange)="handlePumpChange($event)" formControlName="selectedPump" [options]="pumps" optionLabel="namePrice"></p-listbox>
+                </div>
                 <hr *ngIf="crane && !fromTrailer" class="mb-2 mt-4 h-0.5 border-t-0 bg-black opacity-100 dark:opacity-50" />
             </div>
         </div>

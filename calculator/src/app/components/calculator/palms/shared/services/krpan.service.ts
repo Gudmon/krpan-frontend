@@ -67,6 +67,9 @@ export class KrpanService {
   public selectedShockAbsorber = signal<ConfigurationItem | undefined>(undefined);
   public selectedPlatform = signal<ConfigurationItem | undefined>(undefined);
   public selectedLight = signal<ConfigurationItem | undefined>(undefined);
+  public selectedCardanShaft = signal<ConfigurationItem | undefined>(undefined);
+  public selectedHydraulicOil = signal<ConfigurationItem | undefined>(undefined);
+  public selectedPump = signal<ConfigurationItem | undefined>(undefined);
 
 
   // TRAILERS
@@ -85,7 +88,6 @@ export class KrpanService {
   public selectedClutch = signal<ConfigurationItem | undefined>(undefined);
   public selectedDrawbar = signal<ConfigurationItem | undefined>(undefined);
   public selectedCouplingDevice = signal<ConfigurationItem | undefined>(undefined);
-  public selectedCardanShaft = signal<ConfigurationItem | undefined>(undefined);
   public selectedBBox = signal<ConfigurationItem | undefined>(undefined);
   public selectedBaleTransportPlatform = signal<ConfigurationItem | undefined>(undefined);
   public selectedCargoSpaceExtension = signal<ConfigurationItem | undefined>(undefined);
@@ -187,7 +189,6 @@ export class KrpanService {
     this.selectedAdjustableDrive.set(undefined);
     this.selectedClutch.set(undefined);
     this.selectedDrawbar.set(undefined);
-    this.selectedCardanShaft.set(undefined);
     this.selectedBBox.set(undefined);
     this.selectedBaleTransportPlatform.set(undefined);
     this.selectedAxeHolder.set(undefined);
@@ -212,6 +213,9 @@ export class KrpanService {
     this.selectedShockAbsorber.set(undefined);
     this.selectedPlatform.set(undefined);
     this.selectedLight.set(undefined);
+    this.selectedCardanShaft.set(undefined);
+    this.selectedHydraulicOil.set(undefined);
+    this.selectedPump.set(undefined);
   }
 
 }

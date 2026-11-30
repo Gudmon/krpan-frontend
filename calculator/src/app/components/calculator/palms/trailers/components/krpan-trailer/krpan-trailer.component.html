@@ -97,28 +97,28 @@
                     </p-listbox>
                 </div>
 
-                <div *ngIf="trailerSelected && axeHolder && !dfTrailerIds.includes(trailer.id)" class="justify-content-center my-4 py-4">
+                <div *ngIf="trailerSelected && axeHolder && isZeroPrice(axeHolder)" class="justify-content-center my-4 py-4">
                     <div class="flex">
                         <p-radioButton id="AxeHolder" [value]="axeHolder" formControlName="selectedAxeHolder"></p-radioButton>
                         <label [for]="axeHolder.id" class="ml-2">{{ axeHolder.namePrice }}</label>
                     </div>
                 </div>
 
-                <div *ngIf="trailerSelected && chainsawHolder && !dfTrailerIds.includes(trailer.id)" class="justify-content-center my-4 py-4">
+                <div *ngIf="trailerSelected && chainsawHolder && isZeroPrice(chainsawHolder)" class="justify-content-center my-4 py-4">
                     <div class="flex">
                         <p-radioButton id="ChainsawHolder" [value]="chainsawHolder" formControlName="selectedChainsawHolder"></p-radioButton>
                         <label [for]="chainsawHolder.id" class="ml-2">{{ chainsawHolder.namePrice }}</label>
                     </div>
                 </div>
 
-                <div *ngIf="trailerSelected && fuelTankHolder && !dfTrailerIds.includes(trailer.id)" class="justify-content-center my-4 py-4">
+                <div *ngIf="trailerSelected && fuelTankHolder && isZeroPrice(fuelTankHolder)" class="justify-content-center my-4 py-4">
                     <div class="flex">
                         <p-radioButton id="FuelTankHolder" [value]="fuelTankHolder" formControlName="selectedFuelTankHolder"></p-radioButton>
                         <label [for]="fuelTankHolder.id" class="ml-2">{{ fuelTankHolder.namePrice }}</label>
                     </div>
                 </div>
 
-                <div *ngIf="trailerSelected && toolBox && !dfTrailerIds.includes(trailer.id)" class="justify-content-center my-4 py-4">
+                <div *ngIf="trailerSelected && toolBox && isZeroPrice(toolBox)" class="justify-content-center my-4 py-4">
                     <div class="flex">
                         <p-radioButton id="ToolBox" [value]="toolBox" formControlName="selectedToolBox"></p-radioButton>
                         <label [for]="toolBox.id" class="ml-2">{{ toolBox.namePrice }}</label>
@@ -197,13 +197,6 @@
                     <p-listbox optionDisabled="disabledOption" (onChange)="handleCouplingDeviceChange($event)" formControlName="selectedCouplingDevice" [options]="couplingDevices" optionLabel="namePrice"></p-listbox>                   
                 </div>
 
-                <div *ngIf="trailerSelected && cardanShaft" class="justify-content-center my-4 py-4">
-                    <div class="flex gap-2">
-                        <p-checkbox (onChange)="onCardanShaftChange($event)" [value]="cardanShaft" formControlName="selectedCardanShaft" inputId="CardanShaftSelected"></p-checkbox>
-                        <label class="hover:cursor-pointer" for="CardanShaftSelected">{{cardanShaft.namePrice}}</label>
-                    </div>
-                </div>
-
                 <div *ngIf="trailerSelected && bBox" class="justify-content-center my-4 py-4">
                     <div class="flex gap-2">
                         <p-checkbox (onChange)="onBBoxChange($event)" [value]="bBox" formControlName="selectedBBox" inputId="BBoxSelected"></p-checkbox>
@@ -219,28 +212,28 @@
                 </div>
 
 
-                <div *ngIf="trailerSelected && axeHolder && dfTrailerIds.includes(trailer.id)" class="justify-content-center my-4 py-4">
+                <div *ngIf="trailerSelected && axeHolder && !isZeroPrice(axeHolder)" class="justify-content-center my-4 py-4">
                     <div class="flex gap-2">
                         <p-checkbox (onChange)="onAxeHolderChange($event)" [value]="axeHolder" formControlName="selectedAxeHolder" inputId="AxeHolderSelected"></p-checkbox>
                         <label class="hover:cursor-pointer" for="AxeHolderSelected">{{axeHolder.namePrice}}</label>
                     </div>
                 </div>
 
-                <div *ngIf="trailerSelected && chainsawHolder && dfTrailerIds.includes(trailer.id)" class="justify-content-center my-4 py-4">
+                <div *ngIf="trailerSelected && chainsawHolder && !isZeroPrice(chainsawHolder)" class="justify-content-center my-4 py-4">
                     <div class="flex gap-2">
                         <p-checkbox (onChange)="onChainsawHolderChange($event)" [value]="chainsawHolder" formControlName="selectedChainsawHolder" inputId="ChainsawHolderSelected"></p-checkbox>
                         <label class="hover:cursor-pointer" for="ChainsawHolderSelected">{{chainsawHolder.namePrice}}</label>
                     </div>
                 </div>
 
-                <div *ngIf="trailerSelected && fuelTankHolder && dfTrailerIds.includes(trailer.id)" class="justify-content-center my-4 py-4">
+                <div *ngIf="trailerSelected && fuelTankHolder && !isZeroPrice(fuelTankHolder)" class="justify-content-center my-4 py-4">
                     <div class="flex gap-2">
                         <p-checkbox (onChange)="onFuelTankHolderChange($event)" [value]="fuelTankHolder" formControlName="selectedFuelTankHolder" inputId="FuelTankHolderSelected"></p-checkbox>
                         <label class="hover:cursor-pointer" for="FuelTankHolderSelected">{{fuelTankHolder.namePrice}}</label>
                     </div>
                 </div>
 
-                <div *ngIf="trailerSelected && toolBox && dfTrailerIds.includes(trailer.id)" class="justify-content-center my-4 py-4">
+                <div *ngIf="trailerSelected && toolBox && !isZeroPrice(toolBox)" class="justify-content-center my-4 py-4">
                     <div class="flex gap-2">
                         <p-checkbox (onChange)="onToolBoxChange($event)" [value]="toolBox" formControlName="selectedToolBox" inputId="ToolBoxSelected"></p-checkbox>
                         <label class="hover:cursor-pointer" for="ToolBoxSelected">{{toolBox.namePrice}}</label>

@@ -39,7 +39,6 @@ export class KrpanTrailerComponent implements OnInit, OnDestroy{
   bb5Ids = [2,4];
   bb5CompatibleTyreIds = [8,9,10,11];
   driveUnavailableTrailerIds = [1,2,3];
-  dfTrailerIds = [1,2,3,4,5];
 
   frame:ConfigurationItem | undefined = undefined;
   lamp:ConfigurationItem | undefined = undefined;
@@ -58,7 +57,6 @@ export class KrpanTrailerComponent implements OnInit, OnDestroy{
   clutches: ConfigurationItem[] = [];
   drawBars: ConfigurationItem[] = [];
   couplingDevices: ConfigurationItem[] = [];
-  cardanShaft: ConfigurationItem | undefined = undefined;
   bBox: ConfigurationItem | undefined = undefined;
   baleTransportPlatform: ConfigurationItem | undefined = undefined;
   cargoSpaceExtension: ConfigurationItem | undefined = undefined;
@@ -82,7 +80,6 @@ export class KrpanTrailerComponent implements OnInit, OnDestroy{
   originalClutch: ConfigurationItem | undefined = undefined;
   originalDrawBar: ConfigurationItem | undefined = undefined;
   originalCouplingDevice: ConfigurationItem | undefined = undefined;
-  originalCardanShaft: ConfigurationItem | undefined = undefined;
   originalBBox: ConfigurationItem | undefined = undefined;
   originalBaleTransportPlatform: ConfigurationItem | undefined = undefined;
   originalCargoSpaceExtension: ConfigurationItem | undefined = undefined;
@@ -111,7 +108,6 @@ export class KrpanTrailerComponent implements OnInit, OnDestroy{
     selectedClutch: new FormControl<ConfigurationItem>({id: 0, name: '', code: '', price: 0, namePrice: ''}),
     selectedDrawBar: new FormControl<ConfigurationItem>({id: 0, name: '', code: '', price: 0, namePrice: ''}),
     selectedCouplingDevice: new FormControl<ConfigurationItem>({id: 0, name: '', code: '', price: 0, namePrice: ''}),
-    selectedCardanShaft: new FormControl<ConfigurationItem>({id: 0, name: '', code: '', price: 0, namePrice: ''}),
     selectedBBox: new FormControl<ConfigurationItem>({id: 0, name: '', code: '', price: 0, namePrice: ''}),
     selectedBaleTransportPlatform: new FormControl<ConfigurationItem>({id: 0, name: '', code: '', price: 0, namePrice: ''}),
     selectedCargoSpaceExtension: new FormControl<ConfigurationItem | null>(null),
@@ -125,7 +121,6 @@ export class KrpanTrailerComponent implements OnInit, OnDestroy{
   });
 
   private initializeFormGroup(): void {
-    const isDfTrailer = this.dfTrailerIds.includes(this.trailer.id);
     this.originalAdjustableDrive = undefined;
     this.krpanService.selectedAdjustableDrive.set(undefined);
 
@@ -143,17 +138,16 @@ export class KrpanTrailerComponent implements OnInit, OnDestroy{
       selectedBrake: [this.originalBrake ?? this.brakes[0]],
       selectedHandBrake: this.handBrake,
       selectedStanchion: [this.originalStanchion ?? null],
-      selectedClutch: null,
+      selectedClutch: [this.originalClutch ?? this.clutches[0]],
       selectedDrawBar: [this.originalDrawBar ?? null],
       selectedCouplingDevice: [this.originalCouplingDevice ?? null],
-      selectedCardanShaft: null,
       selectedBBox: null,
       selectedBaleTransportPlatform: null,
       selectedCargoSpaceExtension: [this.originalCargoSpaceExtension ?? null],
-      selectedAxeHolder: isDfTrailer ? null : this.axeHolder,
-      selectedChainsawHolder: isDfTrailer ? null : this.chainsawHolder,
-      selectedFuelTankHolder: isDfTrailer ? null : this.fuelTankHolder,
-      selectedToolBox: isDfTrailer ? null : this.toolBox,
+      selectedAxeHolder: this.originalAxeHolder ?? null,
+      selectedChainsawHolder: this.originalChainsawHolder ?? null,
+      selectedFuelTankHolder: this.originalFuelTankHolder ?? null,
+      selectedToolBox: this.originalToolBox ?? null,
       selectedPlato: null,
       selectedExtension: null,
       selectedGrappleLocation: null,
@@ -236,7 +230,7 @@ export class KrpanTrailerComponent implements OnInit, OnDestroy{
         frame, lamp, trailerBrakeLamp, wheelChock, drawbarSteering, supportLegs,
         propulsions, adjustableDrive, tyres, brakes, handBrake, stanchions,
         clutches, drawBars, couplingDevices,
-        cardanShaft, bBox, baleTransportPlatform, cargoSpaceExtension, axeHolder,
+        bBox, baleTransportPlatform, cargoSpaceExtension, axeHolder,
         chainsawHolder, fuelTankHolder, toolBox, plato, extension, grappleLocation
       }) => {
 
@@ -250,47 +244,25 @@ export class KrpanTrailerComponent implements OnInit, OnDestroy{
           : undefined;
         this.krpanService.selectedCargoSpaceExtension.set(this.originalCargoSpaceExtension);
 
-        if (axeHolder){
-          this.axeHolder = axeHolder;
-        }
+        this.axeHolder = axeHolder ?? undefined;
+        this.originalAxeHolder = axeHolder && parsePrice(axeHolder.price) === 0 ? axeHolder : undefined;
+        this.krpanService.selectedAxeHolder.set(this.originalAxeHolder);
 
-        if (chainsawHolder){
-          this.chainsawHolder = chainsawHolder;
-        }
+        this.chainsawHolder = chainsawHolder ?? undefined;
+        this.originalChainsawHolder = chainsawHolder && parsePrice(chainsawHolder.price) === 0 ? chainsawHolder : undefined;
+        this.krpanService.selectedChainsawHolder.set(this.originalChainsawHolder);
 
-        if (fuelTankHolder){
-          this.fuelTankHolder = fuelTankHolder;
-        }
+        this.fuelTankHolder = fuelTankHolder ?? undefined;
+        this.originalFuelTankHolder = fuelTankHolder && parsePrice(fuelTankHolder.price) === 0 ? fuelTankHolder : undefined;
+        this.krpanService.selectedFuelTankHolder.set(this.originalFuelTankHolder);
 
-        if (toolBox){
-          this.toolBox = toolBox;
-        }
+        this.toolBox = toolBox ?? undefined;
+        this.originalToolBox = toolBox && parsePrice(toolBox.price) === 0 ? toolBox : undefined;
+        this.krpanService.selectedToolBox.set(this.originalToolBox);
 
         if (frame){
           this.krpanService.selectedFrame.set(frame);
         }
-
-        if(!this.dfTrailerIds.includes(this.trailer.id)){
-          if (axeHolder){
-            this.krpanService.selectedAxeHolder.set(axeHolder);
-            this.krpanService._trailerPrice.update((trailerPrice => trailerPrice + Number(axeHolder.price)));
-          }
-
-          if (chainsawHolder){
-            this.krpanService.selectedChainsawHolder.set(chainsawHolder);
-            this.krpanService._trailerPrice.update((trailerPrice => trailerPrice + Number(chainsawHolder.price)));
-          }
-
-          if (fuelTankHolder){
-            this.krpanService.selectedFuelTankHolder.set(fuelTankHolder);
-            this.krpanService._trailerPrice.update((trailerPrice => trailerPrice + Number(fuelTankHolder.price)));
-          }
-
-          if (toolBox){
-            this.krpanService.selectedToolBox.set(toolBox);
-            this.krpanService._trailerPrice.update((trailerPrice => trailerPrice + Number(toolBox.price)));
-          }
-        } 
 
         if (lamp){
           this.lamp = lamp;
@@ -351,6 +323,7 @@ export class KrpanTrailerComponent implements OnInit, OnDestroy{
 
         if (clutches.length > 0){
           this.clutches = clutches;
+          this.krpanService.selectedClutch.set(this.originalClutch ?? this.clutches[0]);
         }
 
         if (drawBars.length > 0){
@@ -363,10 +336,6 @@ export class KrpanTrailerComponent implements OnInit, OnDestroy{
           this.couplingDevices = couplingDevices;
           this.originalCouplingDevice = couplingDevices.find((couplingDevice) => parsePrice(couplingDevice.price) === 0);
           this.krpanService.selectedCouplingDevice.set(this.originalCouplingDevice);
-        }
-
-        if (cardanShaft){
-          this.cardanShaft = cardanShaft;
         }
 
         if (bBox){
@@ -671,13 +640,6 @@ export class KrpanTrailerComponent implements OnInit, OnDestroy{
     );
   }
 
-  onCardanShaftChange(event: CheckboxChangeEvent){
-    this.updateCheckboxSelection(event, this.originalCardanShaft, (item) => {
-      this.originalCardanShaft = item;
-      this.krpanService.selectedCardanShaft.set(item);
-    });
-  }
-
   onBBoxChange(event: CheckboxChangeEvent){
     this.updateCheckboxSelection(event, this.originalBBox, (item) => {
       this.originalBBox = item;
@@ -701,6 +663,10 @@ export class KrpanTrailerComponent implements OnInit, OnDestroy{
 
   get isCargoSpaceExtensionFree(): boolean {
     return this.cargoSpaceExtension !== undefined && parsePrice(this.cargoSpaceExtension.price) === 0;
+  }
+
+  isZeroPrice(item: ConfigurationItem | undefined): boolean {
+    return item !== undefined && parsePrice(item.price) === 0;
   }
 
   onAxeHolderChange(event: CheckboxChangeEvent){

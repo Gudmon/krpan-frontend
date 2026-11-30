@@ -30,7 +30,6 @@ export class KrpanTrailerConfigService {
       clutches: this.getClutches(id),
       drawBars: this.getDrawbars(id),
       couplingDevices: this.getCouplingDevices(id),
-      cardanShaft: this.getCardanShaft(id),
       bBox: this.getBBox(id),
       baleTransportPlatform: this.getBaleTransportPlatform(id),
       cargoSpaceExtension: this.getCargoSpaceExtension(id),
@@ -213,19 +212,6 @@ export class KrpanTrailerConfigService {
           couplingDevice.namePrice = formatConfigurationPrice(couplingDevice)
         }
         return couplingDevices;
-      })
-    );
-  }
-
-  getCardanShaft(id: number): Observable<ConfigurationItem | null>{
-    return this.httpClient.get<ConfigurationItem>(`${this.url}/KrpanTrailerConfig/trailers/${id}/cardanshaft`).pipe(
-      map((cardanShaft: ConfigurationItem | null) => {
-        if (cardanShaft) {
-          cardanShaft.namePrice = formatConfigurationPrice(cardanShaft);
-          return cardanShaft;
-        } else {
-          return null;
-        }
       })
     );
   }
