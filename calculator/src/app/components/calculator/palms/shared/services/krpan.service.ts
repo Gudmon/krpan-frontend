@@ -66,6 +66,7 @@ export class KrpanService {
   public selectedGrapple = signal<ConfigurationItem | undefined>(undefined);
   public selectedShockAbsorber = signal<ConfigurationItem | undefined>(undefined);
   public selectedPlatform = signal<ConfigurationItem | undefined>(undefined);
+  public selectedLight = signal<ConfigurationItem | undefined>(undefined);
 
 
   // TRAILERS
@@ -210,6 +211,7 @@ export class KrpanService {
     this.selectedRotator.set(undefined);
     this.selectedShockAbsorber.set(undefined);
     this.selectedPlatform.set(undefined);
+    this.selectedLight.set(undefined);
   }
 
 }

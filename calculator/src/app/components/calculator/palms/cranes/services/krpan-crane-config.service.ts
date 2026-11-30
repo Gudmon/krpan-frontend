@@ -109,4 +109,13 @@ export class KrpanCraneConfigService {
       }))
     );
   }
+
+  getLights(id: number): Observable<ConfigurationItem[]> {
+    return this.httpClient.get<ConfigurationItem[]>(`${this.url}/KrpanCraneConfig/cranes/${id}/lights`).pipe(
+      map((lights) => lights.map((light) => {
+        light.namePrice = formatConfigurationPrice(light);
+        return light;
+      }))
+    );
+  }
 }
