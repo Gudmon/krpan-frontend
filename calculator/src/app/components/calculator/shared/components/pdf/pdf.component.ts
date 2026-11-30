@@ -111,6 +111,8 @@ export class PdfComponent implements OnInit{
       object.Crane = crane;
       object.SlewingDrive = this.krpanService.selectedSlewingDrive();
       object.Grapple = this.krpanService.selectedGrapple();
+      object.ShockAbsorber = this.krpanService.selectedShockAbsorber();
+      object.Platform = this.krpanService.selectedPlatform();
     
     }
 
@@ -199,7 +201,9 @@ interface PdfTrailerModel {
 interface PdfCraneModel {
   Crane?: ConfigurationItem | undefined,
   SlewingDrive?: ConfigurationItem | undefined,
-  Grapple?: ConfigurationItem | undefined
+  Grapple?: ConfigurationItem | undefined,
+  ShockAbsorber?: ConfigurationItem | undefined,
+  Platform?: ConfigurationItem | undefined
 }
 
 export interface PdfModel extends PdfTrailerModel, PdfCraneModel{

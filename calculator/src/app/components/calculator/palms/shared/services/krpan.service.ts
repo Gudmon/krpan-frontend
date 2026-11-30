@@ -64,6 +64,8 @@ export class KrpanService {
   public selectedTractorHydraulics = signal<ConfigurationItem | undefined>(undefined);
   public selectedRotator = signal<ConfigurationItem | undefined>(undefined);
   public selectedGrapple = signal<ConfigurationItem | undefined>(undefined);
+  public selectedShockAbsorber = signal<ConfigurationItem | undefined>(undefined);
+  public selectedPlatform = signal<ConfigurationItem | undefined>(undefined);
 
 
   // TRAILERS
@@ -206,6 +208,8 @@ export class KrpanService {
     this.selectedTractorHydraulics.set(undefined);
     this.selectedGrapple.set(undefined);
     this.selectedRotator.set(undefined);
+    this.selectedShockAbsorber.set(undefined);
+    this.selectedPlatform.set(undefined);
   }
 
 }

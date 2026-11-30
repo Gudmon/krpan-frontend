@@ -91,4 +91,22 @@ export class KrpanCraneConfigService {
       })
     );
   }
+
+  getShockAbsorbers(id: number): Observable<ConfigurationItem[]> {
+    return this.httpClient.get<ConfigurationItem[]>(`${this.url}/KrpanCraneConfig/cranes/${id}/shockabsorbers`).pipe(
+      map((shockAbsorbers) => shockAbsorbers.map((shockAbsorber) => {
+        shockAbsorber.namePrice = formatConfigurationPrice(shockAbsorber);
+        return shockAbsorber;
+      }))
+    );
+  }
+
+  getPlatforms(id: number): Observable<ConfigurationItem[]> {
+    return this.httpClient.get<ConfigurationItem[]>(`${this.url}/KrpanCraneConfig/cranes/${id}/platforms`).pipe(
+      map((platforms) => platforms.map((platform) => {
+        platform.namePrice = formatConfigurationPrice(platform);
+        return platform;
+      }))
+    );
+  }
 }
