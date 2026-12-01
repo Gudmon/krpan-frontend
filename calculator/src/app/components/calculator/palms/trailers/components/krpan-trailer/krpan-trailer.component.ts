@@ -35,9 +35,9 @@ export class KrpanTrailerComponent implements OnInit, OnDestroy{
 
 
   bb4Ids = [1,3];
-  bb4CompatibleTyreIds = [2,3,4,8,9];
+  bb4CompatibleTyreIds = [5,8,9,10,11,12];
   bb5Ids = [2,4];
-  bb5CompatibleTyreIds = [8,9,10,11];
+  bb5CompatibleTyreIds = [10,11];
   driveUnavailableTrailerIds = [1,2,3];
 
   frame:ConfigurationItem | undefined = undefined;
