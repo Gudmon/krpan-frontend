@@ -587,6 +587,10 @@ export class KrpanCraneComponent implements OnInit, OnDestroy {
     this.krpanService.selectedOilCooler.set(selected ? this.oilCooler : undefined);
   }
 
+  isZeroPrice(item: ConfigurationItem): boolean {
+    return parsePrice(item.price) === 0;
+  }
+
   private updateSingleSelectionPrice(
     previousItem: ConfigurationItem | undefined,
     item: ConfigurationItem | null | undefined,

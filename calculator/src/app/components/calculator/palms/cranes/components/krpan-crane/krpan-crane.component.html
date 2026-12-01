@@ -103,7 +103,16 @@
                     </div>
                     <p-listbox (onChange)="handleJoystickChange($event)" formControlName="selectedJoystick" [options]="joysticks" optionLabel="namePrice"></p-listbox>
                 </div>
-                <div *ngIf="craneSelected && oilTank" class="flex items-center gap-2 my-4 py-4">
+                <div *ngIf="craneSelected && oilTank && isZeroPrice(oilTank)" class="flex items-center gap-2 my-4 py-4">
+                    <p-radioButton
+                        inputId="oilTank"
+                        [value]="true"
+                        [ngModel]="oilTankSelected"
+                        [ngModelOptions]="{standalone: true}">
+                    </p-radioButton>
+                    <label for="oilTank">{{ oilTank.namePrice }}</label>
+                </div>
+                <div *ngIf="craneSelected && oilTank && !isZeroPrice(oilTank)" class="flex items-center gap-2 my-4 py-4">
                     <p-checkbox
                         inputId="oilTank"
                         [binary]="true"
@@ -113,7 +122,16 @@
                     </p-checkbox>
                     <label for="oilTank">{{ oilTank.namePrice }}</label>
                 </div>
-                <div *ngIf="craneSelected && oilCooler" class="flex items-center gap-2 my-4 py-4">
+                <div *ngIf="craneSelected && oilCooler && isZeroPrice(oilCooler)" class="flex items-center gap-2 my-4 py-4">
+                    <p-radioButton
+                        inputId="oilCooler"
+                        [value]="true"
+                        [ngModel]="oilCoolerSelected"
+                        [ngModelOptions]="{standalone: true}">
+                    </p-radioButton>
+                    <label for="oilCooler">{{ oilCooler.namePrice }}</label>
+                </div>
+                <div *ngIf="craneSelected && oilCooler && !isZeroPrice(oilCooler)" class="flex items-center gap-2 my-4 py-4">
                     <p-checkbox
                         inputId="oilCooler"
                         [binary]="true"
