@@ -70,6 +70,10 @@ export class KrpanService {
   public selectedCardanShaft = signal<ConfigurationItem | undefined>(undefined);
   public selectedHydraulicOil = signal<ConfigurationItem | undefined>(undefined);
   public selectedPump = signal<ConfigurationItem | undefined>(undefined);
+  public selectedCraneSupportLeg = signal<ConfigurationItem | undefined>(undefined);
+  public selectedJoystick = signal<ConfigurationItem | undefined>(undefined);
+  public selectedOilTank = signal<ConfigurationItem | undefined>(undefined);
+  public selectedOilCooler = signal<ConfigurationItem | undefined>(undefined);
 
 
   // TRAILERS
@@ -216,6 +220,10 @@ export class KrpanService {
     this.selectedCardanShaft.set(undefined);
     this.selectedHydraulicOil.set(undefined);
     this.selectedPump.set(undefined);
+    this.selectedJoystick.set(undefined);
+    this.selectedCraneSupportLeg.set(undefined);
+    this.selectedOilTank.set(undefined);
+    this.selectedOilCooler.set(undefined);
   }
 
 }

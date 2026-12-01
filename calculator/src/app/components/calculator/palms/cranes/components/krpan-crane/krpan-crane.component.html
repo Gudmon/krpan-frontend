@@ -91,6 +91,38 @@
                     </div>
                     <p-listbox (onChange)="handlePumpChange($event)" formControlName="selectedPump" [options]="pumps" optionLabel="namePrice"></p-listbox>
                 </div>
+                <div *ngIf="craneSelected && supportLegs.length > 0" class="justify-content-center my-4 py-4">
+                    <div class="flex gap-2">
+                        <span>Támasztóláb</span>
+                    </div>
+                    <p-listbox (onChange)="handleSupportLegChange($event)" formControlName="selectedSupportLeg" [options]="supportLegs" optionLabel="namePrice"></p-listbox>
+                </div>
+                <div *ngIf="craneSelected && joysticks.length > 0" class="justify-content-center my-4 py-4">
+                    <div class="flex gap-2">
+                        <span>Joystick</span>
+                    </div>
+                    <p-listbox (onChange)="handleJoystickChange($event)" formControlName="selectedJoystick" [options]="joysticks" optionLabel="namePrice"></p-listbox>
+                </div>
+                <div *ngIf="craneSelected && oilTank" class="flex items-center gap-2 my-4 py-4">
+                    <p-checkbox
+                        inputId="oilTank"
+                        [binary]="true"
+                        [(ngModel)]="oilTankSelected"
+                        [ngModelOptions]="{standalone: true}"
+                        (onChange)="handleOilTankChange($event.checked)">
+                    </p-checkbox>
+                    <label for="oilTank">{{ oilTank.namePrice }}</label>
+                </div>
+                <div *ngIf="craneSelected && oilCooler" class="flex items-center gap-2 my-4 py-4">
+                    <p-checkbox
+                        inputId="oilCooler"
+                        [binary]="true"
+                        [(ngModel)]="oilCoolerSelected"
+                        [ngModelOptions]="{standalone: true}"
+                        (onChange)="handleOilCoolerChange($event.checked)">
+                    </p-checkbox>
+                    <label for="oilCooler">{{ oilCooler.namePrice }}</label>
+                </div>
                 <hr *ngIf="crane && !fromTrailer" class="mb-2 mt-4 h-0.5 border-t-0 bg-black opacity-100 dark:opacity-50" />
             </div>
         </div>

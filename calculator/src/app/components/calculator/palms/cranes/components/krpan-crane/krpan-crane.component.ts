@@ -92,6 +92,12 @@ export class KrpanCraneComponent implements OnInit, OnDestroy {
     hydraulicOils: ConfigurationItem[] = [];
     cardanShafts: ConfigurationItem[] = [];
     pumps: ConfigurationItem[] = [];
+    supportLegs: ConfigurationItem[] = [];
+    joysticks: ConfigurationItem[] = [];
+    oilTank: ConfigurationItem | null = null;
+    oilCooler: ConfigurationItem | null = null;
+    oilTankSelected = false;
+    oilCoolerSelected = false;
 
     originalSlewingDrivePrice = 0;
     originalCraneControlPrice = 0;
@@ -113,6 +119,8 @@ export class KrpanCraneComponent implements OnInit, OnDestroy {
     originalHydraulicOil: ConfigurationItem | undefined = undefined;
     originalCardanShaft: ConfigurationItem | undefined = undefined;
     originalPump: ConfigurationItem | undefined = undefined;
+    originalSupportLeg: ConfigurationItem | undefined = undefined;
+    originalJoystick: ConfigurationItem | undefined = undefined;
 
       // get selectedGrapples(): FormArray {
       //   return this.craneFormGroup.get('selectedGrapples') as FormArray;
@@ -145,6 +153,8 @@ export class KrpanCraneComponent implements OnInit, OnDestroy {
         selectedHydraulicOil: new FormControl<ConfigurationItem | null>(null),
         selectedCardanShaft: new FormControl<ConfigurationItem | null>(null),
         selectedPump: new FormControl<ConfigurationItem | null>(null),
+        selectedSupportLeg: new FormControl<ConfigurationItem | null>(null),
+        selectedJoystick: new FormControl<ConfigurationItem | null>(null),
       
     });
 
@@ -163,6 +173,8 @@ export class KrpanCraneComponent implements OnInit, OnDestroy {
             selectedHydraulicOil: this.originalHydraulicOil ?? null,
             selectedCardanShaft: this.originalCardanShaft ?? null,
             selectedPump: this.originalPump ?? null,
+            selectedSupportLeg: this.originalSupportLeg ?? null,
+            selectedJoystick: this.originalJoystick ?? null,
         });
     }  
 
@@ -258,9 +270,19 @@ export class KrpanCraneComponent implements OnInit, OnDestroy {
           this.originalHydraulicOil = undefined;
           this.originalCardanShaft = undefined;
           this.originalPump = undefined;
+          this.originalSupportLeg = undefined;
+          this.originalJoystick = undefined;
+          this.oilTank = null;
+          this.oilCooler = null;
+          this.oilTankSelected = false;
+          this.oilCoolerSelected = false;
           this.krpanService.selectedHydraulicOil.set(undefined);
           this.krpanService.selectedCardanShaft.set(undefined);
           this.krpanService.selectedPump.set(undefined);
+          this.krpanService.selectedCraneSupportLeg.set(undefined);
+          this.krpanService.selectedJoystick.set(undefined);
+          this.krpanService.selectedOilTank.set(undefined);
+          this.krpanService.selectedOilCooler.set(undefined);
           this.craneFormGroup.reset();
         }
 
@@ -278,12 +300,17 @@ export class KrpanCraneComponent implements OnInit, OnDestroy {
         const hydraulicOils$ = this.krpanCraneConfigService.getHydraulicOils(id);
         const cardanShafts$ = this.krpanCraneConfigService.getCardanShafts(id);
         const pumps$ = this.krpanCraneConfigService.getPumps(id);
+        const supportLegs$ = this.krpanCraneConfigService.getSupportLegs(id);
+        const joysticks$ = this.krpanCraneConfigService.getJoysticks(id);
+        const oilTank$ = this.krpanCraneConfigService.getOilTank(id);
+        const oilCooler$ = this.krpanCraneConfigService.getOilCooler(id);
 
         forkJoin({ crane: crane$, slewingDrive: slewingDrive$, craneControls: craneControls$, controlLevelProtection: controlLevelProtection$, 
           tractorHydraulics: tractorHydraulics$, rotators: rotators$, grapples: grapples$, shockAbsorbers: shockAbsorbers$, platforms: platforms$, lights: lights$,
-          hydraulicOils: hydraulicOils$, cardanShafts: cardanShafts$, pumps: pumps$ })
+          hydraulicOils: hydraulicOils$, cardanShafts: cardanShafts$, pumps: pumps$, supportLegs: supportLegs$,
+          joysticks: joysticks$, oilTank: oilTank$, oilCooler: oilCooler$ })
             .subscribe(({ crane, slewingDrive, craneControls, controlLevelProtection, tractorHydraulics, rotators, grapples, shockAbsorbers, platforms, lights,
-              hydraulicOils, cardanShafts, pumps }) => {
+              hydraulicOils, cardanShafts, pumps, supportLegs, joysticks, oilTank, oilCooler }) => {
             if (selectedCrane && this.krpanService._selectedCrane.value?.id !== selectedCrane.id) {
               return;
             }
@@ -337,6 +364,26 @@ export class KrpanCraneComponent implements OnInit, OnDestroy {
             this.pumps = pumps;
             this.originalPump = pumps.find((pump) => parsePrice(pump.price) === 0);
             this.krpanService.selectedPump.set(this.originalPump);
+
+            this.supportLegs = supportLegs;
+            this.originalSupportLeg = supportLegs.find((supportLeg) => parsePrice(supportLeg.price) === 0);
+            this.krpanService.selectedCraneSupportLeg.set(this.originalSupportLeg);
+
+            this.joysticks = joysticks;
+            this.originalJoystick = joysticks.find((joystick) => parsePrice(joystick.price) === 0);
+            this.krpanService.selectedJoystick.set(this.originalJoystick);
+
+            this.oilTank = oilTank;
+            this.oilTankSelected = oilTank !== null && parsePrice(oilTank.price) === 0;
+            this.krpanService.selectedOilTank.set(this.oilTankSelected ? oilTank ?? undefined : undefined);
+
+            this.oilCooler = oilCooler;
+            this.oilCoolerSelected = oilCooler !== null && parsePrice(oilCooler.price) === 0;
+            this.krpanService.selectedOilCooler.set(this.oilCoolerSelected ? oilCooler ?? undefined : undefined);
+            this.krpanService._cranePrice.update((price) =>
+              price + (this.oilTankSelected ? parsePrice(oilTank?.price) : 0)
+                + (this.oilCoolerSelected ? parsePrice(oilCooler?.price) : 0)
+            );
 
             this.initializeFormGroup();
             this.craneSelected = true;
@@ -494,6 +541,52 @@ export class KrpanCraneComponent implements OnInit, OnDestroy {
     );
   }
 
+  handleSupportLegChange(event: ListboxChangeEvent) {
+    this.updateSingleSelectionPrice(
+      this.originalSupportLeg,
+      event.value,
+      (supportLeg) => {
+        this.originalSupportLeg = supportLeg;
+        this.krpanService.selectedCraneSupportLeg.set(supportLeg);
+      }
+    );
+  }
+
+  handleJoystickChange(event: ListboxChangeEvent) {
+    this.updateSingleSelectionPrice(
+      this.originalJoystick,
+      event.value,
+      (joystick) => {
+        this.originalJoystick = joystick;
+        this.krpanService.selectedJoystick.set(joystick);
+      }
+    );
+  }
+
+  handleOilTankChange(selected: boolean) {
+    if (!this.oilTank) {
+      return;
+    }
+
+    this.oilTankSelected = selected;
+    this.krpanService._cranePrice.update((price) =>
+      price + (selected ? 1 : -1) * parsePrice(this.oilTank?.price)
+    );
+    this.krpanService.selectedOilTank.set(selected ? this.oilTank : undefined);
+  }
+
+  handleOilCoolerChange(selected: boolean) {
+    if (!this.oilCooler) {
+      return;
+    }
+
+    this.oilCoolerSelected = selected;
+    this.krpanService._cranePrice.update((price) =>
+      price + (selected ? 1 : -1) * parsePrice(this.oilCooler?.price)
+    );
+    this.krpanService.selectedOilCooler.set(selected ? this.oilCooler : undefined);
+  }
+
   private updateSingleSelectionPrice(
     previousItem: ConfigurationItem | undefined,
     item: ConfigurationItem | null | undefined,
@@ -528,9 +621,17 @@ export class KrpanCraneComponent implements OnInit, OnDestroy {
         this.originalShockAbsorber = undefined;
         this.originalPlatform = undefined;
         this.originalLight = undefined;
+        this.originalSupportLeg = undefined;
+        this.originalJoystick = undefined;
+        this.oilTankSelected = false;
+        this.oilCoolerSelected = false;
         this.krpanService.selectedShockAbsorber.set(undefined);
         this.krpanService.selectedPlatform.set(undefined);
         this.krpanService.selectedLight.set(undefined);
+        this.krpanService.selectedCraneSupportLeg.set(undefined);
+        this.krpanService.selectedJoystick.set(undefined);
+        this.krpanService.selectedOilTank.set(undefined);
+        this.krpanService.selectedOilCooler.set(undefined);
       }
 
       toggleDialog(dialogType: string, show: boolean) {

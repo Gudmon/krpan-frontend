@@ -116,6 +116,10 @@ export class PdfComponent implements OnInit{
       object.CardanShaft = this.krpanService.selectedCardanShaft();
       object.HydraulicOil = this.krpanService.selectedHydraulicOil();
       object.Pump = this.krpanService.selectedPump();
+      object.CraneSupportLeg = this.krpanService.selectedCraneSupportLeg();
+      object.Joystick = this.krpanService.selectedJoystick();
+      object.OilTank = this.krpanService.selectedOilTank();
+      object.OilCooler = this.krpanService.selectedOilCooler();
     
     }
 
@@ -209,7 +213,11 @@ interface PdfCraneModel {
   Light?: ConfigurationItem | undefined,
   CardanShaft?: ConfigurationItem | undefined,
   HydraulicOil?: ConfigurationItem | undefined,
-  Pump?: ConfigurationItem | undefined
+  Pump?: ConfigurationItem | undefined,
+  CraneSupportLeg?: ConfigurationItem | undefined,
+  Joystick?: ConfigurationItem | undefined,
+  OilTank?: ConfigurationItem | undefined,
+  OilCooler?: ConfigurationItem | undefined
 }
 
 export interface PdfModel extends PdfTrailerModel, PdfCraneModel{

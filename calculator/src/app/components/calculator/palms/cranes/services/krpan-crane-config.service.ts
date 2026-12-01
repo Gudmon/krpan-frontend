@@ -145,4 +145,44 @@ export class KrpanCraneConfigService {
       }))
     );
   }
+
+  getSupportLegs(id: number): Observable<ConfigurationItem[]> {
+    return this.httpClient.get<ConfigurationItem[]>(`${this.url}/KrpanCraneConfig/cranes/${id}/supportlegs`).pipe(
+      map((supportLegs) => supportLegs.map((supportLeg) => {
+        supportLeg.namePrice = formatConfigurationPrice(supportLeg);
+        return supportLeg;
+      }))
+    );
+  }
+
+  getJoysticks(id: number): Observable<ConfigurationItem[]> {
+    return this.httpClient.get<ConfigurationItem[]>(`${this.url}/KrpanCraneConfig/cranes/${id}/joysticks`).pipe(
+      map((joysticks) => joysticks.map((joystick) => {
+        joystick.namePrice = formatConfigurationPrice(joystick);
+        return joystick;
+      }))
+    );
+  }
+
+  getOilTank(id: number): Observable<ConfigurationItem | null> {
+    return this.httpClient.get<ConfigurationItem | null>(`${this.url}/KrpanCraneConfig/cranes/${id}/oiltank`).pipe(
+      map((oilTank) => {
+        if (oilTank) {
+          oilTank.namePrice = formatConfigurationPrice(oilTank);
+        }
+        return oilTank;
+      })
+    );
+  }
+
+  getOilCooler(id: number): Observable<ConfigurationItem | null> {
+    return this.httpClient.get<ConfigurationItem | null>(`${this.url}/KrpanCraneConfig/cranes/${id}/oilcooler`).pipe(
+      map((oilCooler) => {
+        if (oilCooler) {
+          oilCooler.namePrice = formatConfigurationPrice(oilCooler);
+        }
+        return oilCooler;
+      })
+    );
+  }
 }
